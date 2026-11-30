@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guía de Gran Central en San Luis Potosí. Consulta platillos, ingredientes, fotos, precios y ubicación.">
+  <meta name="description" content="Gran Central en San Luis Potosí. Carta con imágenes, ingredientes, precios y ubicación.">
   <title>Gran Central | San Luis Potosí</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 
   <style>
     :root {
@@ -15,7 +13,7 @@
       --fondo: #17201d;
       --oscuro: #101816;
       --panel: #202b26;
-      --crema: #fff2db;
+      --texto: #fff2db;
       --cobre: #deac85;
       --suave: #d1cabc;
       --borde: #526159;
@@ -23,136 +21,98 @@
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 110px;
-    }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
     body {
       margin: 0;
       background: var(--fondo);
-      color: var(--crema);
-      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--texto);
+      font: 1rem "DM Sans", system-ui, sans-serif;
     }
 
     a { color: inherit; text-underline-offset: 4px; }
-    button { font: inherit; }
-    button, summary { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--cobre); outline-offset: 4px; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--cobre); outline-offset: 4px; }
     [hidden] { display: none !important; }
 
-    .ancho {
-      width: min(1120px, calc(100% - 40px));
-      margin-inline: auto;
-    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+    h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .9; }
+    h2 { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; }
+    h3 { font-size: 2rem; line-height: 1; }
+    em, strong, output { color: var(--cobre); }
 
-    .seccion { padding-block: clamp(52px, 8vw, 96px); }
-
+    .ancho { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .bloque { padding-block: clamp(50px, 8vw, 90px); }
+    .nota { color: var(--suave); line-height: 1.6; }
     .etiqueta {
       color: var(--cobre);
       font-size: .72rem;
       font-weight: 700;
-      letter-spacing: .17em;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
 
-    .nota { color: var(--suave); line-height: 1.65; }
-
-    h1, h2, h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-    }
-
-    h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .86; }
-    h2 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .95; }
-    h3 { font-size: 2rem; line-height: 1; }
-    em, .precio, #total { color: var(--cobre); }
-
+    header, footer, .galeria { background: var(--oscuro); }
     header {
       position: sticky;
       top: 0;
       z-index: 2;
-      background: var(--oscuro);
       border-bottom: 1px solid var(--borde);
     }
 
-    .barra, .encabezado, .fila-precio {
+    .barra, .fila {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .barra { min-height: 70px; }
+    .barra { min-height: 70px; padding-block: 10px; }
     .marca { font: 2rem var(--serif); text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav { display: flex; flex-wrap: wrap; gap: 15px; }
     nav a { font-size: .88rem; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
 
-    .boton, .control {
+    .boton, button {
       display: inline-block;
       padding: 9px 13px;
       border: 1px solid var(--borde);
       border-radius: 6px;
       background: transparent;
-      color: var(--crema);
+      color: var(--texto);
       font-size: .85rem;
       font-weight: 700;
       text-decoration: none;
     }
 
-    .control:hover { border-color: var(--cobre); }
-
-    .boton, .control[aria-pressed="true"] {
+    button:hover { border-color: var(--cobre); }
+    .boton, button[aria-pressed="true"] {
       background: var(--cobre);
-      border-color: var(--cobre);
       color: var(--oscuro);
+      border-color: var(--cobre);
     }
 
     .portada {
       background:
-        linear-gradient(0deg, #101816 0%, #10181635 100%),
-        url("https://resizer.otstatic.com/v2/photos/xlarge/1/25013056.webp")
-        center / cover no-repeat,
+        linear-gradient(0deg, #101816 0%, #10181640 100%),
+        url("https://resizer.otstatic.com/v2/photos/xlarge/1/25013056.webp") center / cover,
         var(--panel);
     }
 
     .portada .ancho {
-      min-height: min(690px, 82vh);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding-block: 48px 68px;
+      display: grid;
+      justify-items: center;
+      align-content: end;
+      min-height: min(670px, 80vh);
+      padding-block: 48px 64px;
       text-align: center;
     }
 
-    .portada .nota { max-width: 48ch; margin-block: 24px; }
-
-    .dos-columnas {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
+    .portada .nota { max-width: 50ch; margin-block: 22px; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
     .carta { background: var(--panel); }
-    .encabezado { align-items: flex-end; }
-
-    .filtros, .otras-cartas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-block: 22px;
-    }
-
-    .rejilla {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
+    .filtros, .enlaces { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px; }
+    .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
     .tarjeta, .mesa, .direccion {
       background: var(--oscuro);
@@ -161,9 +121,13 @@
       overflow: hidden;
     }
 
+    .tarjeta, .cuerpo { display: flex; flex-direction: column; }
+    .cuerpo { flex: 1; padding: 16px; }
+    .cuerpo .etiqueta { margin-top: 0; }
+    .cuerpo .fila { margin-top: auto; }
+
     figure { margin: 0; }
     .foto { position: relative; }
-
     img {
       display: block;
       width: 100%;
@@ -172,40 +136,25 @@
       background: #35443c;
     }
 
+    figcaption { font-size: .78rem; }
     .foto figcaption {
       position: absolute;
       right: 0;
       bottom: 0;
       padding: 5px 8px;
       background: #101816ec;
-      font-size: .73rem;
     }
-
-    .tarjeta, .cuerpo { display: flex; flex-direction: column; }
-    .cuerpo { flex: 1; padding: 16px; }
-    .cuerpo .etiqueta { margin-top: 0; }
-    .fila-precio { margin-top: auto; flex-wrap: wrap; }
 
     .mesa, .direccion { padding: 18px; }
     .mesa { margin-bottom: 24px; }
-    .mesa summary { font-weight: 700; }
+    summary { cursor: pointer; font-weight: 700; }
     #total { float: right; }
-    #seleccion li { margin-bottom: 8px; }
+    #seleccion li { margin-block: 8px; }
     #seleccion button { margin-left: 8px; }
-
-    .galeria, footer { background: var(--oscuro); }
-    .galeria .rejilla { margin-top: 28px; }
-    .galeria figcaption { margin-top: 8px; font-size: .85rem; color: var(--suave); }
+    .galeria .rejilla { margin-top: 24px; }
+    .galeria figcaption { margin-top: 8px; color: var(--suave); }
     address { font-style: normal; line-height: 1.65; }
-    footer { border-top: 1px solid var(--borde); padding-block: 24px; font-size: .85rem; }
-
-    .solo-lector {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+    footer { padding-block: 24px; font-size: .85rem; }
 
     @media (max-width: 760px) {
       .dos-columnas { grid-template-columns: 1fr; gap: 16px; }
@@ -213,12 +162,9 @@
     }
 
     @media (max-width: 490px) {
-      .barra { flex-wrap: wrap; padding-block: 12px; gap: 10px; }
-      nav { order: 3; width: 100%; gap: 12px; }
-      .encabezado { display: block; }
-      .encabezado a { display: inline-block; margin-top: 12px; }
       .rejilla { grid-template-columns: 1fr; }
-      .portada .ancho { min-height: 510px; }
+      .barra nav { order: 3; width: 100%; }
+      .portada .ancho { min-height: 480px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -251,17 +197,17 @@
       </div>
     </section>
 
-    <section class="ancho seccion dos-columnas" id="experiencia">
+    <section class="ancho bloque dos-columnas" id="experiencia">
       <div>
         <p class="etiqueta">La experiencia</p>
         <h2>De la leña<br><em>a la mesa.</em></h2>
       </div>
-      <p class="nota">La carta reúne cortes Prime, pesca y preparaciones a la leña. Dentro de Gran Central también hay una barra de sushi con experiencia omakase.</p>
+      <p class="nota">La carta reúne cortes Prime, pesca y preparaciones a la leña. Dentro de Gran Central también encontrarás una barra de sushi con experiencia omakase.</p>
     </section>
 
-    <section class="seccion carta" id="carta">
+    <section class="bloque carta" id="carta">
       <div class="ancho">
-        <div class="encabezado">
+        <div class="fila">
           <div>
             <p class="etiqueta">Steakhouse &amp; Seafood</p>
             <h2>A la carta</h2>
@@ -269,40 +215,39 @@
           <a href="https://grancentral.mx/menu-espanol/">Ver carta oficial completa ↗</a>
         </div>
 
-        <p class="nota">Selección de la carta oficial. Los precios están en pesos mexicanos y pueden cambiar. Cada imagen indica si es ilustrativa o de una galería del restaurante.</p>
+        <p class="nota">Selección del menú oficial. Precios en pesos mexicanos sujetos a cambios. Cada ficha indica el origen de su imagen.</p>
 
-        <div class="filtros" role="group" aria-label="Seleccionar una o varias categorías">
-          <button class="control" type="button" data-filtro="Todo" aria-pressed="true">Todo</button>
-          <button class="control" type="button" data-filtro="Entradas" aria-pressed="false">Entradas</button>
-          <button class="control" type="button" data-filtro="Del mar" aria-pressed="false">Del mar</button>
-          <button class="control" type="button" data-filtro="Cortes" aria-pressed="false">Cortes</button>
-          <button class="control" type="button" data-filtro="Postres" aria-pressed="false">Postres</button>
+        <div class="filtros" role="group" aria-label="Filtrar por una o varias categorías">
+          <button type="button" data-filtro="Todo" aria-pressed="true">Todo</button>
+          <button type="button" data-filtro="Entradas" aria-pressed="false">Entradas</button>
+          <button type="button" data-filtro="Del mar" aria-pressed="false">Del mar</button>
+          <button type="button" data-filtro="Cortes" aria-pressed="false">Cortes</button>
+          <button type="button" data-filtro="Postres" aria-pressed="false">Postres</button>
         </div>
+
         <p class="nota" id="aviso-filtro" role="status"></p>
 
         <details class="mesa" open>
-          <summary>Arma tu mesa <span id="total">$0 MXN</span></summary>
-          <p class="nota">Agrega platillos para estimar tu consumo sin propina. El Wagyu se cobra por gramo y queda fuera del cálculo.</p>
+          <summary>Arma tu mesa <output id="total" aria-live="polite">$0 MXN</output></summary>
+          <p class="nota">Estima tu consumo sin propina. El Wagyu se cobra por gramo y queda fuera del total.</p>
           <p id="mesa-vacia" class="nota">Tu selección está vacía.</p>
           <ul id="seleccion"></ul>
-          <button class="control" id="limpiar" type="button" hidden>Limpiar selección</button>
-          <p id="aviso-mesa" class="solo-lector" role="status"></p>
+          <button type="button" id="limpiar" hidden>Limpiar selección</button>
         </details>
 
         <div class="rejilla" id="platillos"></div>
-        <noscript><p>Activa JavaScript para usar la carta interactiva o consulta la carta oficial.</p></noscript>
+        <noscript><p>Activa JavaScript para usar los filtros o consulta la carta oficial.</p></noscript>
 
-        <div class="otras-cartas">
-          <a class="control" href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
-          <a class="control" href="https://grancentral.mx/vinos/">Vinos ↗</a>
-          <a class="control" href="https://omakase.grancentral.mx/">Omakase ↗</a>
+        <div class="enlaces">
+          <a class="boton" href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
+          <a class="boton" href="https://grancentral.mx/vinos/">Vinos ↗</a>
+          <a class="boton" href="https://omakase.grancentral.mx/">Omakase ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="seccion galeria" id="galeria">
+    <section class="bloque galeria" id="galeria">
       <div class="ancho">
-        <p class="etiqueta">El comedor y la cocina</p>
         <h2>Gran Central en fotos</h2>
         <div class="rejilla">
           <figure>
@@ -324,7 +269,7 @@
       </div>
     </section>
 
-    <section class="ancho seccion dos-columnas" id="ubicacion">
+    <section class="ancho bloque dos-columnas" id="ubicacion">
       <div>
         <p class="etiqueta">Ubicación</p>
         <h2>San Luis Potosí</h2>
@@ -351,10 +296,8 @@
   </footer>
 
   <script>
-    const fuentes = {
-      openTable: "https://www.opentable.com.mx/r/gran-central-san-luis-potosi",
-      restaurantGuru: "https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi"
-    };
+    const openTable = "https://www.opentable.com.mx/r/gran-central-san-luis-potosi";
+    const restaurantGuru = "https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi";
 
     const platillos = [
       {
@@ -363,9 +306,9 @@
         ingredientes: "Tuétano de res servido en el hueso.",
         precio: 395,
         foto: "https://img3.restaurantguru.com/cf8d-Restaurant-Gran-Central-bibimbap.jpg",
-        alt: "Tuétanos en sus huesos junto a tortillas y salsas",
-        credito: "Tuétanos en la galería de Gran Central · Restaurant Guru",
-        fuente: fuentes.restaurantGuru
+        alt: "Collage de la galería de Gran Central que incluye tuétanos",
+        credito: "Galería de Gran Central · Restaurant Guru",
+        fuente: restaurantGuru
       },
       {
         nombre: "Carpaccio de res",
@@ -411,7 +354,7 @@
         foto: "https://resizer.otstatic.com/v2/photos/xlarge/1/54920412.webp",
         alt: "Pulpo asado servido en un plato oscuro",
         credito: "Pulpo del perfil de Gran Central · OpenTable",
-        fuente: fuentes.openTable
+        fuente: openTable
       },
       {
         nombre: "Tacos de camarón al ajillo",
@@ -472,22 +415,20 @@
     const filtros = document.querySelectorAll("[data-filtro]");
     const avisoFiltro = document.querySelector("#aviso-filtro");
     const mesa = document.querySelector(".mesa");
-    const resumenMesa = mesa.querySelector("summary");
+    const resumen = mesa.querySelector("summary");
     const lista = document.querySelector("#seleccion");
     const total = document.querySelector("#total");
     const limpiar = document.querySelector("#limpiar");
     const mesaVacia = document.querySelector("#mesa-vacia");
-    const avisoMesa = document.querySelector("#aviso-mesa");
-
     const categoriasActivas = new Set();
     const cantidades = new Map();
 
-    function crearControl(texto, etiqueta) {
+    function crearBoton(texto, etiqueta, accion) {
       const boton = document.createElement("button");
       boton.type = "button";
-      boton.className = "control";
       boton.textContent = texto;
       boton.setAttribute("aria-label", etiqueta);
+      boton.addEventListener("click", accion);
       return boton;
     }
 
@@ -495,7 +436,6 @@
       const tarjeta = document.createElement("article");
       tarjeta.className = "tarjeta";
       tarjeta.dataset.categoria = platillo.categoria;
-
       tarjeta.innerHTML = `
         <figure class="foto">
           <img loading="lazy" decoding="async">
@@ -505,9 +445,7 @@
           <p class="etiqueta"></p>
           <h3></h3>
           <p class="nota"></p>
-          <div class="fila-precio">
-            <strong class="precio"></strong>
-          </div>
+          <div class="fila"><strong></strong></div>
         </div>
       `;
 
@@ -528,21 +466,18 @@
       tarjeta.querySelector(".etiqueta").textContent = platillo.porcion
         ? `${platillo.categoria} · ${platillo.porcion}`
         : platillo.categoria;
-
       tarjeta.querySelector("h3").textContent = platillo.nombre;
       tarjeta.querySelector(".nota").textContent = platillo.ingredientes;
-      tarjeta.querySelector(".precio").textContent = platillo.porGramo
-        ? `${moneda.format(platillo.precio)} por gramo`
-        : moneda.format(platillo.precio);
+      tarjeta.querySelector("strong").textContent =
+        moneda.format(platillo.precio) + (platillo.porGramo ? " por gramo" : "");
 
       if (!platillo.porGramo) {
-        const agregar = crearControl("+ A mi mesa", `Agregar ${platillo.nombre} a mi mesa`);
-        agregar.addEventListener("click", () => {
+        const agregar = crearBoton("+ A mi mesa", `Agregar ${platillo.nombre}`, () => {
           cantidades.set(platillo, (cantidades.get(platillo) || 0) + 1);
           mesa.open = true;
           actualizarMesa();
         });
-        tarjeta.querySelector(".fila-precio").append(agregar);
+        tarjeta.querySelector(".fila").append(agregar);
       }
 
       return tarjeta;
@@ -556,10 +491,10 @@
 
       for (const filtro of filtros) {
         const categoria = filtro.dataset.filtro;
-        const activo = categoria === "Todo"
+        const seleccionado = categoria === "Todo"
           ? mostrarTodo
           : categoriasActivas.has(categoria);
-        filtro.setAttribute("aria-pressed", String(activo));
+        filtro.setAttribute("aria-pressed", String(seleccionado));
       }
 
       let visibles = 0;
@@ -589,7 +524,7 @@
 
     function actualizarMesa(platilloEditado) {
       let importe = 0;
-      let botonParaEnfocar;
+      let siguienteControl = resumen;
       lista.replaceChildren();
 
       for (const [platillo, cantidad] of cantidades) {
@@ -598,8 +533,7 @@
         const fila = document.createElement("li");
         fila.textContent = `${cantidad} × ${platillo.nombre}`;
 
-        const quitar = crearControl("Quitar uno", `Quitar uno de ${platillo.nombre}`);
-        quitar.addEventListener("click", () => {
+        const quitar = crearBoton("Quitar uno", `Quitar uno de ${platillo.nombre}`, () => {
           if (cantidad === 1) {
             cantidades.delete(platillo);
           } else {
@@ -608,28 +542,26 @@
           actualizarMesa(platillo);
         });
 
-        if (platillo === platilloEditado) botonParaEnfocar = quitar;
+        if (platillo === platilloEditado) siguienteControl = quitar;
         fila.append(quitar);
         lista.append(fila);
       }
 
       total.textContent = `${moneda.format(importe)} MXN`;
-      avisoMesa.textContent = `Total estimado: ${total.textContent}`;
       mesaVacia.hidden = cantidades.size > 0;
       limpiar.hidden = cantidades.size === 0;
 
-      if (platilloEditado) {
-        (botonParaEnfocar || resumenMesa).focus();
-      }
+      if (platilloEditado) siguienteControl.focus();
     }
 
     limpiar.addEventListener("click", () => {
       cantidades.clear();
       actualizarMesa();
-      resumenMesa.focus();
+      resumen.focus();
     });
 
     actualizarFiltros();
+    actualizarMesa();
   </script>
 </body>
 </html>
