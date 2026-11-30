@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conoce Gran Central en San Luis Potosí. Explora la carta con imágenes, ingredientes, precios y ubicación.">
+  <meta name="description" content="Guía de Gran Central en San Luis Potosí con carta, imágenes, ingredientes, precios y ubicación.">
   <title>Gran Central | San Luis Potosí</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +20,17 @@
       --suave: #d1cabc;
       --borde: #526159;
       --serif: "Instrument Serif", Georgia, serif;
-      --sans: "DM Sans", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--fondo); color: var(--crema); font-family: var(--sans); }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--crema);
+      font-family: "DM Sans", system-ui, sans-serif;
+    }
+
     a { color: inherit; text-underline-offset: 4px; }
     button { font: inherit; }
     :focus-visible { outline: 2px solid var(--cobre); outline-offset: 4px; }
@@ -33,17 +38,31 @@
     section[id] { scroll-margin-top: 115px; }
 
     .ancho { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .seccion { padding-block: clamp(54px, 8vw, 96px); }
-    .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .etiqueta { color: var(--cobre); font-size: .72rem; letter-spacing: .17em; font-weight: 700; text-transform: uppercase; }
+    .seccion { padding-block: clamp(52px, 8vw, 96px); }
+    .etiqueta {
+      color: var(--cobre);
+      font-size: .72rem;
+      letter-spacing: .17em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
     .nota { color: var(--suave); line-height: 1.65; }
+    .lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
-    h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .84; }
+    h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .86; }
     h2 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .95; }
     h3 { font-size: 2rem; line-height: 1; }
     em { color: var(--cobre); }
 
-    header { position: sticky; top: 0; z-index: 2; background: var(--oscuro); border-bottom: 1px solid var(--borde); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--oscuro);
+      border-bottom: 1px solid var(--borde);
+    }
+
     .barra, .encabezado, .fila-precio {
       display: flex;
       align-items: center;
@@ -68,9 +87,13 @@
       cursor: pointer;
     }
 
-    .boton, .control[aria-pressed="true"] { background: var(--cobre); color: var(--oscuro); border-color: var(--cobre); }
     .control { background: transparent; color: var(--crema); }
     .control:hover { border-color: var(--cobre); }
+    .boton, .control[aria-pressed="true"] {
+      background: var(--cobre);
+      color: var(--oscuro);
+      border-color: var(--cobre);
+    }
 
     .portada {
       background:
@@ -118,21 +141,21 @@
     .tarjeta { display: flex; flex-direction: column; }
     .cuerpo { padding: 16px; display: flex; flex: 1; flex-direction: column; }
     .cuerpo .etiqueta { margin-top: 0; }
-    .cuerpo .nota { margin-bottom: 18px; }
     .fila-precio { margin-top: auto; flex-wrap: wrap; }
-    .precio { color: var(--cobre); }
+    .precio, #total { color: var(--cobre); }
 
     .mesa, .direccion { padding: 18px; }
     .mesa { margin-bottom: 24px; }
     .mesa summary { cursor: pointer; font-weight: 700; }
-    #total { float: right; color: var(--cobre); }
+    #total { float: right; }
     #seleccion li { margin-bottom: 8px; }
     #seleccion button { margin-left: 8px; }
-    .galeria { background: var(--oscuro); }
+
+    .galeria, footer { background: var(--oscuro); }
     .galeria .rejilla { margin-top: 28px; }
     .galeria figcaption { margin-top: 8px; font-size: .85rem; color: var(--suave); }
     address { font-style: normal; line-height: 1.65; }
-    footer { background: var(--oscuro); border-top: 1px solid var(--borde); padding-block: 24px; font-size: .85rem; }
+    footer { border-top: 1px solid var(--borde); padding-block: 24px; font-size: .85rem; }
 
     @media (max-width: 760px) {
       .dos-columnas { grid-template-columns: 1fr; gap: 16px; }
@@ -198,25 +221,25 @@
 
         <p class="nota">Selección del menú oficial. Precios en pesos mexicanos sujetos a cambios. Las imágenes de las fichas son ilustrativas.</p>
 
-        <div class="filtros" role="group" aria-label="Filtrar platillos">
+        <div class="filtros" role="group" aria-label="Filtrar por una o varias categorías">
           <button class="control" type="button" data-filtro="Todo" aria-pressed="true">Todo</button>
           <button class="control" type="button" data-filtro="Entradas" aria-pressed="false">Entradas</button>
           <button class="control" type="button" data-filtro="Del mar" aria-pressed="false">Del mar</button>
           <button class="control" type="button" data-filtro="Cortes" aria-pressed="false">Cortes</button>
           <button class="control" type="button" data-filtro="Postres" aria-pressed="false">Postres</button>
         </div>
+        <p id="aviso-filtro" class="nota" role="status">12 platillos</p>
 
         <details class="mesa" open>
           <summary>Arma tu mesa <span id="total">$0 MXN</span></summary>
           <p class="nota">Agrega platillos para estimar tu consumo sin propina. El Wagyu se cobra por gramo y queda fuera del total.</p>
           <ul id="seleccion"></ul>
           <button class="control" id="limpiar" type="button" hidden>Limpiar selección</button>
-          <p class="solo-lector" id="aviso-mesa" role="status"></p>
+          <p class="lectores" id="aviso-mesa" role="status"></p>
         </details>
 
-        <p class="solo-lector" id="aviso-filtro" role="status"></p>
         <div class="rejilla" id="platillos"></div>
-        <noscript><p>Activa JavaScript para ver la carta interactiva o consulta el menú oficial.</p></noscript>
+        <noscript><p>Activa JavaScript para usar la carta interactiva o consulta el menú oficial.</p></noscript>
 
         <div class="otras-cartas">
           <a class="control" href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
@@ -230,6 +253,7 @@
       <div class="ancho">
         <p class="etiqueta">El comedor y la cocina</p>
         <h2>Gran Central en fotos</h2>
+
         <div class="rejilla">
           <figure>
             <img src="https://resizer.otstatic.com/v2/photos/xlarge/2/67003009.webp" alt="Mesas bajo las vigas de madera del comedor" loading="lazy">
@@ -253,6 +277,7 @@
         <h2>San Luis Potosí</h2>
         <p class="nota">El Omakase y Sushi Bar está dentro de Gran Central, en el mismo domicilio.</p>
       </div>
+
       <div class="direccion">
         <address>
           Av. Sierra Leona 710<br>
@@ -297,30 +322,35 @@
 
     const carta = document.querySelector("#platillos");
     const filtros = document.querySelectorAll("[data-filtro]");
+    const avisoFiltro = document.querySelector("#aviso-filtro");
     const lista = document.querySelector("#seleccion");
     const total = document.querySelector("#total");
     const limpiar = document.querySelector("#limpiar");
     const mesa = document.querySelector(".mesa");
+    const avisoMesa = document.querySelector("#aviso-mesa");
+    const categoriasActivas = new Set();
     const cantidades = new Map();
 
     function crearTarjeta(platillo) {
       const tarjeta = document.createElement("article");
       tarjeta.className = "tarjeta";
       tarjeta.dataset.categoria = platillo.categoria;
-      tarjeta.innerHTML = \`
+      tarjeta.innerHTML = `
         <figure class="foto">
-          <img src="platillos/\${platillo.foto}.webp" alt="\${platillo.nombre}, presentación ilustrativa" loading="lazy" decoding="async">
+          <img src="platillos/${platillo.foto}.webp"
+               alt="${platillo.nombre}, presentación ilustrativa"
+               loading="lazy" decoding="async">
           <figcaption>Imagen ilustrativa</figcaption>
         </figure>
         <div class="cuerpo">
-          <p class="etiqueta">\${platillo.categoria}\${platillo.porcion ? " · " + platillo.porcion : ""}</p>
-          <h3>\${platillo.nombre}</h3>
-          <p class="nota">\${platillo.ingredientes}</p>
+          <p class="etiqueta">${platillo.categoria}${platillo.porcion ? " · " + platillo.porcion : ""}</p>
+          <h3>${platillo.nombre}</h3>
+          <p class="nota">${platillo.ingredientes}</p>
           <div class="fila-precio">
-            <strong class="precio">\${moneda.format(platillo.precio)}\${platillo.porGramo ? " por gramo" : ""}</strong>
+            <strong class="precio">${moneda.format(platillo.precio)}${platillo.porGramo ? " por gramo" : ""}</strong>
           </div>
         </div>
-      \`;
+      `;
 
       if (!platillo.porGramo) {
         const agregar = document.createElement("button");
@@ -342,20 +372,40 @@
     const tarjetas = platillos.map(crearTarjeta);
     carta.append(...tarjetas);
 
+    function actualizarFiltros() {
+      const mostrarTodo = categoriasActivas.size === 0;
+
+      for (const filtro of filtros) {
+        const categoria = filtro.dataset.filtro;
+        const activo = categoria === "Todo"
+          ? mostrarTodo
+          : categoriasActivas.has(categoria);
+        filtro.setAttribute("aria-pressed", String(activo));
+      }
+
+      let visibles = 0;
+      for (const tarjeta of tarjetas) {
+        const mostrar = mostrarTodo || categoriasActivas.has(tarjeta.dataset.categoria);
+        tarjeta.hidden = !mostrar;
+        if (mostrar) visibles += 1;
+      }
+
+      avisoFiltro.textContent = visibles === 1 ? "1 platillo" : visibles + " platillos";
+    }
+
     for (const filtro of filtros) {
       filtro.addEventListener("click", () => {
         const categoria = filtro.dataset.filtro;
-        for (const boton of filtros) {
-          boton.setAttribute("aria-pressed", String(boton === filtro));
+
+        if (categoria === "Todo") {
+          categoriasActivas.clear();
+        } else if (categoriasActivas.has(categoria)) {
+          categoriasActivas.delete(categoria);
+        } else {
+          categoriasActivas.add(categoria);
         }
 
-        let visibles = 0;
-        for (const tarjeta of tarjetas) {
-          const mostrar = categoria === "Todo" || tarjeta.dataset.categoria === categoria;
-          tarjeta.hidden = !mostrar;
-          if (mostrar) visibles += 1;
-        }
-        document.querySelector("#aviso-filtro").textContent = visibles + " platillos disponibles.";
+        actualizarFiltros();
       });
     }
 
@@ -391,7 +441,7 @@
 
       total.textContent = moneda.format(importe) + " MXN";
       limpiar.hidden = cantidades.size === 0;
-      document.querySelector("#aviso-mesa").textContent = "Total estimado: " + total.textContent;
+      avisoMesa.textContent = "Total estimado: " + total.textContent;
 
       if (platilloEditado) {
         (botonParaEnfocar || mesa.querySelector("summary")).focus();
@@ -403,6 +453,8 @@
       actualizarMesa();
       mesa.querySelector("summary").focus();
     });
+
+    actualizarFiltros();
   </script>
 </body>
 </html>
