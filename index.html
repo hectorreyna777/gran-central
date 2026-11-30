@@ -3,181 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guía de Gran Central en San Luis Potosí. Consulta platillos, ingredientes, precios, fotos y ubicación.">
-  <title>Gran Central | Guía gastronómica de San Luis Potosí</title>
-
+  <meta name="description" content="Conoce Gran Central en San Luis Potosí. Explora la carta con imágenes, ingredientes, precios y ubicación.">
+  <title>Gran Central | San Luis Potosí</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --crema: #f7f0e5;
-      --tinta: #271c19;
-      --vino: #381b25;
-      --dorado: #e3bc87;
-      --borde: #d8c8b9;
-      --titulos: "Instrument Serif", Georgia, serif;
-      --texto: "DM Sans", system-ui, sans-serif;
+      color-scheme: dark;
+      --fondo: #17201d;
+      --oscuro: #101816;
+      --panel: #202b26;
+      --crema: #fff2db;
+      --cobre: #deac85;
+      --suave: #d1cabc;
+      --borde: #526159;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--crema);
-      color: var(--tinta);
-      font-family: var(--texto);
-    }
-
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid #a95625; outline-offset: 4px; }
+    body { margin: 0; background: var(--fondo); color: var(--crema); font-family: var(--sans); }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--cobre); outline-offset: 4px; }
     [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: 115px; }
 
-    .contenedor { width: min(1120px, calc(100% - 48px)); margin: auto; }
-    .seccion { padding-block: clamp(52px, 8vw, 96px); }
-    .oscuro { background: var(--vino); color: var(--crema); }
+    .ancho { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .seccion { padding-block: clamp(54px, 8vw, 96px); }
+    .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .etiqueta { color: var(--cobre); font-size: .72rem; letter-spacing: .17em; font-weight: 700; text-transform: uppercase; }
+    .nota { color: var(--suave); line-height: 1.65; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+    h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .84; }
+    h2 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .95; }
+    h3 { font-size: 2rem; line-height: 1; }
+    em { color: var(--cobre); }
 
-    .navegacion {
+    header { position: sticky; top: 0; z-index: 2; background: var(--oscuro); border-bottom: 1px solid var(--borde); }
+    .barra, .encabezado, .fila-precio {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 72px;
-    }
-
-    .marca { font: 2rem var(--titulos); text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-    nav a { text-decoration: none; font-size: .9rem; }
-    nav a:hover { text-decoration: underline; }
-
-    .boton {
-      display: inline-block;
-      padding: 12px 18px;
-      background: var(--dorado);
-      color: var(--tinta);
-      text-decoration: none;
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-    .boton:hover { background: #f5d4a8; }
-
-    .portada {
-      color: var(--crema);
-      background:
-        linear-gradient(90deg, #190f10f0, #190f1055),
-        url("https://resizer.otstatic.com/v2/photos/xlarge/1/25013056.webp")
-        center / cover no-repeat,
-        var(--vino);
-    }
-
-    .portada .contenedor {
-      min-height: 580px;
-      display: grid;
-      align-content: center;
-      justify-items: start;
-      padding-block: 64px;
-    }
-
-    .etiqueta {
-      margin: 0 0 12px;
-      font-size: .73rem;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    .portada .etiqueta, .oscuro .etiqueta { color: var(--dorado); }
-
-    h1, h2, h3 { margin: 0; font-family: var(--titulos); font-weight: 400; }
-    h1 { font-size: clamp(5rem, 13vw, 10rem); line-height: .78; }
-    h1 em { color: var(--dorado); }
-    h2 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; }
-    h3 { font-size: 2rem; line-height: 1.05; }
-
-    .intro { max-width: 37ch; line-height: 1.6; margin: 28px 0; }
-    .nota { max-width: 67ch; line-height: 1.65; color: #64534b; }
-
-    .encabezado {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
       gap: 16px;
     }
 
-    .filtros, .otras-cartas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 24px 0;
-    }
+    .barra { min-height: 70px; }
+    .marca { font: 2rem var(--serif); text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { font-size: .88rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
 
-    .filtros button, .otras-cartas a {
-      padding: 9px 15px;
+    .boton, .control {
+      display: inline-block;
       border: 1px solid var(--borde);
-      border-radius: 24px;
-      background: transparent;
-      color: inherit;
-      font: 600 .88rem var(--texto);
+      border-radius: 6px;
+      padding: 9px 13px;
+      font-size: .85rem;
+      font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
     }
 
-    .filtros button { cursor: pointer; }
-    .filtros button[aria-pressed="true"] {
-      background: var(--vino);
-      color: var(--crema);
-      border-color: var(--vino);
+    .boton, .control[aria-pressed="true"] { background: var(--cobre); color: var(--oscuro); border-color: var(--cobre); }
+    .control { background: transparent; color: var(--crema); }
+    .control:hover { border-color: var(--cobre); }
+
+    .portada {
+      background:
+        linear-gradient(0deg, #101816 0%, #10181635 100%),
+        url("https://resizer.otstatic.com/v2/photos/xlarge/1/25013056.webp") center / cover,
+        var(--panel);
     }
 
-    .filtros button:hover, .otras-cartas a:hover { border-color: var(--vino); }
-
-    .platillos, .galeria {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 25px;
-    }
-
-    .platillos { border-top: 1px solid var(--borde); }
-    .platillos article { padding: 22px 0; border-bottom: 1px solid var(--borde); }
-    .ingredientes { color: #64534b; line-height: 1.5; }
-    .precio { color: #71343d; }
-
-    .galeria { gap: 18px; margin-top: 26px; }
-    figure { margin: 0; }
-    figure img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: #674b44;
-    }
-    figcaption { margin-top: 9px; font-size: .85rem; }
-
-    .visita {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 30px;
+    .portada .ancho {
+      min-height: min(690px, 82vh);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       align-items: center;
+      text-align: center;
+      padding-block: 48px 68px;
     }
 
-    .direccion { border: 1px solid var(--borde); padding: 26px; line-height: 1.6; }
-    address { font-style: normal; }
-    footer { padding-block: 24px; font-size: .85rem; }
-    summary { cursor: pointer; }
+    .portada .nota { max-width: 48ch; margin-block: 24px; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .carta { background: var(--panel); }
+    .filtros, .otras-cartas { display: flex; flex-wrap: wrap; gap: 9px; margin-block: 22px; }
+    .encabezado { align-items: flex-end; }
+    .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .tarjeta, .mesa, .direccion {
+      background: var(--oscuro);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    figure { margin: 0; }
+    .foto { position: relative; }
+    img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #35443c; }
+    .foto figcaption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: #101816eb;
+      padding: 5px 8px;
+      font-size: .7rem;
+    }
+
+    .tarjeta { display: flex; flex-direction: column; }
+    .cuerpo { padding: 16px; display: flex; flex: 1; flex-direction: column; }
+    .cuerpo .etiqueta { margin-top: 0; }
+    .cuerpo .nota { margin-bottom: 18px; }
+    .fila-precio { margin-top: auto; flex-wrap: wrap; }
+    .precio { color: var(--cobre); }
+
+    .mesa, .direccion { padding: 18px; }
+    .mesa { margin-bottom: 24px; }
+    .mesa summary { cursor: pointer; font-weight: 700; }
+    #total { float: right; color: var(--cobre); }
+    #seleccion li { margin-bottom: 8px; }
+    #seleccion button { margin-left: 8px; }
+    .galeria { background: var(--oscuro); }
+    .galeria .rejilla { margin-top: 28px; }
+    .galeria figcaption { margin-top: 8px; font-size: .85rem; color: var(--suave); }
+    address { font-style: normal; line-height: 1.65; }
+    footer { background: var(--oscuro); border-top: 1px solid var(--borde); padding-block: 24px; font-size: .85rem; }
 
     @media (max-width: 760px) {
-      .portada .contenedor { min-height: 490px; }
-      .platillos, .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .visita { grid-template-columns: 1fr; }
+      .dos-columnas { grid-template-columns: 1fr; gap: 16px; }
+      .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 480px) {
-      .contenedor { width: calc(100% - 36px); }
-      .navegacion { flex-wrap: wrap; padding-block: 12px; }
-      nav { order: 3; width: 100%; justify-content: space-between; }
-      .encabezado { align-items: start; flex-direction: column; }
-      .platillos, .galeria { grid-template-columns: 1fr; }
+    @media (max-width: 490px) {
+      .barra { flex-wrap: wrap; padding-block: 12px; gap: 10px; }
+      nav { order: 3; width: 100%; gap: 12px; }
+      .encabezado { display: block; }
+      .encabezado a { display: inline-block; margin-top: 12px; }
+      .rejilla { grid-template-columns: 1fr; }
+      .portada .ancho { min-height: 510px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -187,12 +155,13 @@
 </head>
 
 <body>
-  <header class="oscuro">
-    <div class="contenedor navegacion">
-      <a class="marca" href="#">Gran Central</a>
+  <header>
+    <div class="ancho barra">
+      <a class="marca" href="#inicio">Gran Central</a>
       <nav aria-label="Navegación principal">
+        <a href="#experiencia">Experiencia</a>
         <a href="#carta">Carta</a>
-        <a href="#fotos">Fotos</a>
+        <a href="#galeria">Galería</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
       <a class="boton" href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">Reservar ↗</a>
@@ -200,164 +169,89 @@
   </header>
 
   <main>
-    <section class="portada" aria-labelledby="titulo">
-      <div class="contenedor">
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <div class="ancho">
         <p class="etiqueta">San Luis Potosí, México</p>
-        <h1 id="titulo">Gran<br><em>Central</em></h1>
-        <p class="intro">Cortes Prime, pescados y mariscos en un comedor inspirado en la gran estación de trenes de Nueva York.</p>
+        <h1 id="titulo">Gran <em>Central</em></h1>
+        <p class="nota">Cortes Prime, pescados y mariscos en un comedor inspirado en la gran estación de trenes de Nueva York.</p>
         <a class="boton" href="#carta">Explorar la carta ↓</a>
       </div>
     </section>
 
-    <section class="contenedor seccion" id="carta">
-      <div class="encabezado">
-        <div>
-          <p class="etiqueta">Steakhouse &amp; Seafood</p>
-          <h2>A la carta</h2>
+    <section class="ancho seccion dos-columnas" id="experiencia">
+      <div>
+        <p class="etiqueta">La experiencia</p>
+        <h2>De la leña<br><em>a la mesa.</em></h2>
+      </div>
+      <p class="nota">La carta reúne cortes Prime, pesca y preparaciones a la leña. Dentro de Gran Central también encontrarás una barra de sushi con experiencia omakase.</p>
+    </section>
+
+    <section class="seccion carta" id="carta">
+      <div class="ancho">
+        <div class="encabezado">
+          <div>
+            <p class="etiqueta">Steakhouse &amp; Seafood</p>
+            <h2>A la carta</h2>
+          </div>
+          <a href="https://grancentral.mx/menu-espanol/">Ver menú oficial completo ↗</a>
         </div>
-        <a href="https://grancentral.mx/menu-espanol/">Ver menú oficial completo ↗</a>
-      </div>
 
-      <p class="nota">Selección de la carta en español. Los precios están en pesos mexicanos y pueden cambiar. Se muestran los ingredientes descritos en el menú.</p>
+        <p class="nota">Selección del menú oficial. Precios en pesos mexicanos sujetos a cambios. Las imágenes de las fichas son ilustrativas.</p>
 
-      <div class="filtros" role="group" aria-label="Filtrar platillos">
-        <button type="button" data-filtro="todos" aria-pressed="true">Todo</button>
-        <button type="button" data-filtro="entradas" aria-pressed="false">Entradas</button>
-        <button type="button" data-filtro="mar" aria-pressed="false">Del mar</button>
-        <button type="button" data-filtro="cortes" aria-pressed="false">Cortes</button>
-        <button type="button" data-filtro="postres" aria-pressed="false">Postres</button>
-      </div>
+        <div class="filtros" role="group" aria-label="Filtrar platillos">
+          <button class="control" type="button" data-filtro="Todo" aria-pressed="true">Todo</button>
+          <button class="control" type="button" data-filtro="Entradas" aria-pressed="false">Entradas</button>
+          <button class="control" type="button" data-filtro="Del mar" aria-pressed="false">Del mar</button>
+          <button class="control" type="button" data-filtro="Cortes" aria-pressed="false">Cortes</button>
+          <button class="control" type="button" data-filtro="Postres" aria-pressed="false">Postres</button>
+        </div>
 
-      <p id="resultado" class="nota" aria-live="polite">12 platillos</p>
+        <details class="mesa" open>
+          <summary>Arma tu mesa <span id="total">$0 MXN</span></summary>
+          <p class="nota">Agrega platillos para estimar tu consumo sin propina. El Wagyu se cobra por gramo y queda fuera del total.</p>
+          <ul id="seleccion"></ul>
+          <button class="control" id="limpiar" type="button" hidden>Limpiar selección</button>
+          <p class="solo-lector" id="aviso-mesa" role="status"></p>
+        </details>
 
-      <div class="platillos">
-        <article data-categoria="entradas">
-          <p class="etiqueta">Entradas</p>
-          <h3>Carpaccio de res</h3>
-          <p class="ingredientes">Res, alioli de ajo, coles de Bruselas y trufa.</p>
-          <strong class="precio">$485</strong>
-        </article>
+        <p class="solo-lector" id="aviso-filtro" role="status"></p>
+        <div class="rejilla" id="platillos"></div>
+        <noscript><p>Activa JavaScript para ver la carta interactiva o consulta el menú oficial.</p></noscript>
 
-        <article data-categoria="entradas">
-          <p class="etiqueta">Entradas</p>
-          <h3>Ensalada caprese</h3>
-          <p class="ingredientes">Tomate, burrata, albahaca fresca y pesto de la casa.</p>
-          <strong class="precio">$295</strong>
-        </article>
-
-        <article data-categoria="entradas">
-          <p class="etiqueta">Entradas</p>
-          <h3>Ensalada larb</h3>
-          <p class="ingredientes">Cerdo, limón, arroz crujiente, chalota, menta y cebolleta.</p>
-          <strong class="precio">$205</strong>
-        </article>
-
-        <article data-categoria="mar">
-          <p class="etiqueta">Del mar</p>
-          <h3>Sashimi de atún</h3>
-          <p class="ingredientes">Atún de corte grueso y alga wakame.</p>
-          <strong class="precio">$425</strong>
-        </article>
-
-        <article data-categoria="mar">
-          <p class="etiqueta">Del mar</p>
-          <h3>Salmón Gran Central</h3>
-          <p class="ingredientes">Salmón, risotto con fondo de jamón ibérico y espárragos.</p>
-          <strong class="precio">$395</strong>
-        </article>
-
-        <article data-categoria="mar">
-          <p class="etiqueta">Del mar · 300 g</p>
-          <h3>Pulpo a la leña</h3>
-          <p class="ingredientes">Pulpo con vinagreta de chiles secos.</p>
-          <strong class="precio">$495</strong>
-        </article>
-
-        <article data-categoria="mar">
-          <p class="etiqueta">Del mar · 3 piezas</p>
-          <h3>Tacos de camarón al ajillo</h3>
-          <p class="ingredientes">Camarón al ajillo con queso y tocino.</p>
-          <strong class="precio">$325</strong>
-        </article>
-
-        <article data-categoria="cortes">
-          <p class="etiqueta">Cortes · 400 g</p>
-          <h3>Rib Eye Prime</h3>
-          <p class="ingredientes">Corte de res calidad Prime.</p>
-          <strong class="precio">$990</strong>
-        </article>
-
-        <article data-categoria="cortes">
-          <p class="etiqueta">Cortes · 250 g</p>
-          <h3>Filete Gran Central</h3>
-          <p class="ingredientes">Filete al ajillo con portobello y provoleta asada.</p>
-          <strong class="precio">$720</strong>
-        </article>
-
-        <article data-categoria="cortes">
-          <p class="etiqueta">Cortes · Por gramo</p>
-          <h3>New York Wagyu A5</h3>
-          <p class="ingredientes">Corte de res Wagyu de grado A5.</p>
-          <strong class="precio">$9.75 por gramo</strong>
-        </article>
-
-        <article data-categoria="postres">
-          <p class="etiqueta">Postres</p>
-          <h3>Pan de elote</h3>
-          <p class="ingredientes">Pan de elote con rompope y cajeta.</p>
-          <strong class="precio">$175</strong>
-        </article>
-
-        <article data-categoria="postres">
-          <p class="etiqueta">Postres</p>
-          <h3>Churros Gran Central</h3>
-          <p class="ingredientes">Canasta de churro con helado de cajeta.</p>
-          <strong class="precio">$155</strong>
-        </article>
-      </div>
-
-      <div class="otras-cartas">
-        <a href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
-        <a href="https://grancentral.mx/vinos/">Vinos ↗</a>
-        <a href="https://omakase.grancentral.mx/">Omakase y Sushi Bar ↗</a>
+        <div class="otras-cartas">
+          <a class="control" href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
+          <a class="control" href="https://grancentral.mx/vinos/">Vinos ↗</a>
+          <a class="control" href="https://omakase.grancentral.mx/">Omakase ↗</a>
+        </div>
       </div>
     </section>
 
-    <section class="oscuro seccion" id="fotos">
-      <div class="contenedor">
+    <section class="seccion galeria" id="galeria">
+      <div class="ancho">
         <p class="etiqueta">El comedor y la cocina</p>
         <h2>Gran Central en fotos</h2>
-
-        <div class="galeria">
+        <div class="rejilla">
           <figure>
-            <img src="https://resizer.otstatic.com/v2/photos/xlarge/2/67003009.webp"
-                 alt="Mesas montadas bajo las vigas de madera del comedor de Gran Central"
-                 loading="lazy">
+            <img src="https://resizer.otstatic.com/v2/photos/xlarge/2/67003009.webp" alt="Mesas bajo las vigas de madera del comedor" loading="lazy">
             <figcaption>El comedor · <a href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">OpenTable</a></figcaption>
           </figure>
-
           <figure>
-            <img src="https://img02.restaurantguru.com/c2d8-Gran-Central-meals-2.jpg"
-                 alt="Selección de cortes a la parrilla"
-                 loading="lazy">
-            <figcaption>Cortes a la parrilla · <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a></figcaption>
+            <img src="https://resizer.otstatic.com/v2/photos/xlarge/1/54920412.webp" alt="Pulpo a la parrilla en un plato oscuro" loading="lazy">
+            <figcaption>Pulpo del perfil de <a href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">Gran Central en OpenTable</a></figcaption>
           </figure>
-
           <figure>
-            <img src="https://img3.restaurantguru.com/cf8d-Restaurant-Gran-Central-bibimbap.jpg"
-                 alt="Mesa con tuétanos, tortillas y un platillo gratinado"
-                 loading="lazy">
-            <figcaption>Entradas para compartir · <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a></figcaption>
+            <img src="https://img02.restaurantguru.com/c2d8-Gran-Central-meals-2.jpg" alt="Selección de cortes a la parrilla" loading="lazy">
+            <figcaption>Cortes a la parrilla · <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="contenedor seccion visita" id="ubicacion">
+    <section class="ancho seccion dos-columnas" id="ubicacion">
       <div>
         <p class="etiqueta">Ubicación confirmada</p>
         <h2>San Luis Potosí</h2>
-        <p class="nota">La página oficial lista esta dirección. El Omakase y Sushi Bar está dentro de Gran Central, en el mismo domicilio.</p>
+        <p class="nota">El Omakase y Sushi Bar está dentro de Gran Central, en el mismo domicilio.</p>
       </div>
       <div class="direccion">
         <address>
@@ -371,50 +265,144 @@
     </section>
   </main>
 
-  <footer class="oscuro">
-    <div class="contenedor">
-      <p>Guía gastronómica independiente · Proyecto académico</p>
-      <details>
-        <summary>Fuentes y proyecto</summary>
-        <p>
-          <a href="https://grancentral.mx/">Sitio oficial</a> ·
-          <a href="https://grancentral.mx/menu-espanol/">Carta y precios</a> ·
-          <a href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">OpenTable</a> ·
-          <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a>
-        </p>
-        <p>Proyecto basado en las sesiones 1 a 16 de TEC24303. Aplica HTML semántico, navegación por secciones, diseño adaptable con CSS y filtros en JavaScript.</p>
-      </details>
+  <footer>
+    <div class="ancho">
+      <p>Guía gastronómica independiente · Proyecto académico TEC24303</p>
+      <p><a href="https://grancentral.mx/">Sitio oficial</a> · <a href="https://grancentral.mx/menu-espanol/">Fuente de ingredientes y precios</a></p>
     </div>
   </footer>
 
   <script>
-    const botones = document.querySelectorAll("[data-filtro]");
-    const platillos = document.querySelectorAll("[data-categoria]");
-    const resultado = document.querySelector("#resultado");
+    const platillos = [
+      { nombre: "Carpaccio de res", categoria: "Entradas", ingredientes: "Res, alioli de ajo, coles de Bruselas y trufa.", precio: 485, foto: "carpaccio" },
+      { nombre: "Ensalada caprese", categoria: "Entradas", ingredientes: "Tomate, burrata, albahaca fresca y pesto de la casa.", precio: 295, foto: "caprese" },
+      { nombre: "Ensalada larb", categoria: "Entradas", ingredientes: "Cerdo, limón, arroz crujiente, chalota, menta y cebolleta.", precio: 205, foto: "larb" },
+      { nombre: "Sashimi de atún", categoria: "Del mar", ingredientes: "Atún de corte grueso y alga wakame.", precio: 425, foto: "sashimi" },
+      { nombre: "Salmón Gran Central", categoria: "Del mar", ingredientes: "Salmón, risotto con fondo de jamón ibérico y espárragos.", precio: 395, foto: "salmon" },
+      { nombre: "Pulpo a la leña", categoria: "Del mar", porcion: "300 g", ingredientes: "Pulpo con vinagreta de chiles secos.", precio: 495, foto: "pulpo" },
+      { nombre: "Tacos de camarón al ajillo", categoria: "Del mar", porcion: "3 piezas", ingredientes: "Camarón al ajillo con queso y tocino.", precio: 325, foto: "tacos" },
+      { nombre: "Rib Eye Prime", categoria: "Cortes", porcion: "400 g", ingredientes: "Corte de res calidad Prime.", precio: 990, foto: "rib-eye" },
+      { nombre: "Filete Gran Central", categoria: "Cortes", porcion: "250 g", ingredientes: "Filete al ajillo con portobello y provoleta asada.", precio: 720, foto: "filete" },
+      { nombre: "New York Wagyu A5", categoria: "Cortes", ingredientes: "Corte de res Wagyu de grado A5.", precio: 9.75, porGramo: true, foto: "wagyu" },
+      { nombre: "Pan de elote", categoria: "Postres", ingredientes: "Pan de elote con rompope y cajeta.", precio: 175, foto: "pan-elote" },
+      { nombre: "Churros Gran Central", categoria: "Postres", ingredientes: "Canasta de churro con helado de cajeta.", precio: 155, foto: "churros" }
+    ];
 
-    function mostrarCategoria(botonActivo) {
-      const categoria = botonActivo.dataset.filtro;
-      let visibles = 0;
+    const moneda = new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
 
-      for (const boton of botones) {
-        boton.setAttribute("aria-pressed", String(boton === botonActivo));
+    const carta = document.querySelector("#platillos");
+    const filtros = document.querySelectorAll("[data-filtro]");
+    const lista = document.querySelector("#seleccion");
+    const total = document.querySelector("#total");
+    const limpiar = document.querySelector("#limpiar");
+    const mesa = document.querySelector(".mesa");
+    const cantidades = new Map();
+
+    function crearTarjeta(platillo) {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "tarjeta";
+      tarjeta.dataset.categoria = platillo.categoria;
+      tarjeta.innerHTML = \`
+        <figure class="foto">
+          <img src="platillos/\${platillo.foto}.webp" alt="\${platillo.nombre}, presentación ilustrativa" loading="lazy" decoding="async">
+          <figcaption>Imagen ilustrativa</figcaption>
+        </figure>
+        <div class="cuerpo">
+          <p class="etiqueta">\${platillo.categoria}\${platillo.porcion ? " · " + platillo.porcion : ""}</p>
+          <h3>\${platillo.nombre}</h3>
+          <p class="nota">\${platillo.ingredientes}</p>
+          <div class="fila-precio">
+            <strong class="precio">\${moneda.format(platillo.precio)}\${platillo.porGramo ? " por gramo" : ""}</strong>
+          </div>
+        </div>
+      \`;
+
+      if (!platillo.porGramo) {
+        const agregar = document.createElement("button");
+        agregar.className = "control";
+        agregar.type = "button";
+        agregar.textContent = "+ A mi mesa";
+        agregar.setAttribute("aria-label", "Agregar " + platillo.nombre + " a mi mesa");
+        agregar.addEventListener("click", () => {
+          cantidades.set(platillo, (cantidades.get(platillo) || 0) + 1);
+          mesa.open = true;
+          actualizarMesa();
+        });
+        tarjeta.querySelector(".fila-precio").append(agregar);
       }
 
-      for (const platillo of platillos) {
-        const mostrar = categoria === "todos" || platillo.dataset.categoria === categoria;
-        platillo.hidden = !mostrar;
+      return tarjeta;
+    }
 
-        if (mostrar) {
-          visibles += 1;
+    const tarjetas = platillos.map(crearTarjeta);
+    carta.append(...tarjetas);
+
+    for (const filtro of filtros) {
+      filtro.addEventListener("click", () => {
+        const categoria = filtro.dataset.filtro;
+        for (const boton of filtros) {
+          boton.setAttribute("aria-pressed", String(boton === filtro));
         }
+
+        let visibles = 0;
+        for (const tarjeta of tarjetas) {
+          const mostrar = categoria === "Todo" || tarjeta.dataset.categoria === categoria;
+          tarjeta.hidden = !mostrar;
+          if (mostrar) visibles += 1;
+        }
+        document.querySelector("#aviso-filtro").textContent = visibles + " platillos disponibles.";
+      });
+    }
+
+    function actualizarMesa(platilloEditado) {
+      let importe = 0;
+      let botonParaEnfocar;
+      lista.replaceChildren();
+
+      for (const [platillo, cantidad] of cantidades) {
+        importe += platillo.precio * cantidad;
+
+        const fila = document.createElement("li");
+        fila.textContent = cantidad + " × " + platillo.nombre;
+
+        const quitar = document.createElement("button");
+        quitar.className = "control";
+        quitar.type = "button";
+        quitar.textContent = "Quitar uno";
+        quitar.setAttribute("aria-label", "Quitar uno de " + platillo.nombre);
+        quitar.addEventListener("click", () => {
+          if (cantidad === 1) {
+            cantidades.delete(platillo);
+          } else {
+            cantidades.set(platillo, cantidad - 1);
+          }
+          actualizarMesa(platillo);
+        });
+
+        if (platillo === platilloEditado) botonParaEnfocar = quitar;
+        fila.append(quitar);
+        lista.append(fila);
       }
 
-      resultado.textContent = visibles === 1 ? "1 platillo" : visibles + " platillos";
+      total.textContent = moneda.format(importe) + " MXN";
+      limpiar.hidden = cantidades.size === 0;
+      document.querySelector("#aviso-mesa").textContent = "Total estimado: " + total.textContent;
+
+      if (platilloEditado) {
+        (botonParaEnfocar || mesa.querySelector("summary")).focus();
+      }
     }
 
-    for (const boton of botones) {
-      boton.addEventListener("click", () => mostrarCategoria(boton));
-    }
+    limpiar.addEventListener("click", () => {
+      cantidades.clear();
+      actualizarMesa();
+      mesa.querySelector("summary").focus();
+    });
   </script>
 </body>
 </html>
