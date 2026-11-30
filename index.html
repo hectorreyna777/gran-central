@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía de Gran Central en San Luis Potosí. Consulta platillos, ingredientes, precios, fotos y ubicación.">
+  <title>Gran Central | Guía gastronómica de San Luis Potosí</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --crema: #f7f0e5;
+      --tinta: #271c19;
+      --vino: #381b25;
+      --dorado: #e3bc87;
+      --borde: #d8c8b9;
+      --titulos: "Instrument Serif", Georgia, serif;
+      --texto: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--tinta);
+      font-family: var(--texto);
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #a95625; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .contenedor { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .seccion { padding-block: clamp(52px, 8vw, 96px); }
+    .oscuro { background: var(--vino); color: var(--crema); }
+
+    .navegacion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+    }
+
+    .marca { font: 2rem var(--titulos); text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { text-decoration: none; font-size: .9rem; }
+    nav a:hover { text-decoration: underline; }
+
+    .boton {
+      display: inline-block;
+      padding: 12px 18px;
+      background: var(--dorado);
+      color: var(--tinta);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .boton:hover { background: #f5d4a8; }
+
+    .portada {
+      color: var(--crema);
+      background:
+        linear-gradient(90deg, #190f10f0, #190f1055),
+        url("https://resizer.otstatic.com/v2/photos/xlarge/1/25013056.webp")
+        center / cover no-repeat,
+        var(--vino);
+    }
+
+    .portada .contenedor {
+      min-height: 580px;
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      padding-block: 64px;
+    }
+
+    .etiqueta {
+      margin: 0 0 12px;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .portada .etiqueta, .oscuro .etiqueta { color: var(--dorado); }
+
+    h1, h2, h3 { margin: 0; font-family: var(--titulos); font-weight: 400; }
+    h1 { font-size: clamp(5rem, 13vw, 10rem); line-height: .78; }
+    h1 em { color: var(--dorado); }
+    h2 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; }
+    h3 { font-size: 2rem; line-height: 1.05; }
+
+    .intro { max-width: 37ch; line-height: 1.6; margin: 28px 0; }
+    .nota { max-width: 67ch; line-height: 1.65; color: #64534b; }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .filtros, .otras-cartas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .filtros button, .otras-cartas a {
+      padding: 9px 15px;
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      background: transparent;
+      color: inherit;
+      font: 600 .88rem var(--texto);
+      text-decoration: none;
+    }
+
+    .filtros button { cursor: pointer; }
+    .filtros button[aria-pressed="true"] {
+      background: var(--vino);
+      color: var(--crema);
+      border-color: var(--vino);
+    }
+
+    .filtros button:hover, .otras-cartas a:hover { border-color: var(--vino); }
+
+    .platillos, .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 25px;
+    }
+
+    .platillos { border-top: 1px solid var(--borde); }
+    .platillos article { padding: 22px 0; border-bottom: 1px solid var(--borde); }
+    .ingredientes { color: #64534b; line-height: 1.5; }
+    .precio { color: #71343d; }
+
+    .galeria { gap: 18px; margin-top: 26px; }
+    figure { margin: 0; }
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #674b44;
+    }
+    figcaption { margin-top: 9px; font-size: .85rem; }
+
+    .visita {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .direccion { border: 1px solid var(--borde); padding: 26px; line-height: 1.6; }
+    address { font-style: normal; }
+    footer { padding-block: 24px; font-size: .85rem; }
+    summary { cursor: pointer; }
+
+    @media (max-width: 760px) {
+      .portada .contenedor { min-height: 490px; }
+      .platillos, .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .visita { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .contenedor { width: calc(100% - 36px); }
+      .navegacion { flex-wrap: wrap; padding-block: 12px; }
+      nav { order: 3; width: 100%; justify-content: space-between; }
+      .encabezado { align-items: start; flex-direction: column; }
+      .platillos, .galeria { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="oscuro">
+    <div class="contenedor navegacion">
+      <a class="marca" href="#">Gran Central</a>
+      <nav aria-label="Navegación principal">
+        <a href="#carta">Carta</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <a class="boton" href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">Reservar ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" aria-labelledby="titulo">
+      <div class="contenedor">
+        <p class="etiqueta">San Luis Potosí, México</p>
+        <h1 id="titulo">Gran<br><em>Central</em></h1>
+        <p class="intro">Cortes Prime, pescados y mariscos en un comedor inspirado en la gran estación de trenes de Nueva York.</p>
+        <a class="boton" href="#carta">Explorar la carta ↓</a>
+      </div>
+    </section>
+
+    <section class="contenedor seccion" id="carta">
+      <div class="encabezado">
+        <div>
+          <p class="etiqueta">Steakhouse &amp; Seafood</p>
+          <h2>A la carta</h2>
+        </div>
+        <a href="https://grancentral.mx/menu-espanol/">Ver menú oficial completo ↗</a>
+      </div>
+
+      <p class="nota">Selección de la carta en español. Los precios están en pesos mexicanos y pueden cambiar. Se muestran los ingredientes descritos en el menú.</p>
+
+      <div class="filtros" role="group" aria-label="Filtrar platillos">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todo</button>
+        <button type="button" data-filtro="entradas" aria-pressed="false">Entradas</button>
+        <button type="button" data-filtro="mar" aria-pressed="false">Del mar</button>
+        <button type="button" data-filtro="cortes" aria-pressed="false">Cortes</button>
+        <button type="button" data-filtro="postres" aria-pressed="false">Postres</button>
+      </div>
+
+      <p id="resultado" class="nota" aria-live="polite">12 platillos</p>
+
+      <div class="platillos">
+        <article data-categoria="entradas">
+          <p class="etiqueta">Entradas</p>
+          <h3>Carpaccio de res</h3>
+          <p class="ingredientes">Res, alioli de ajo, coles de Bruselas y trufa.</p>
+          <strong class="precio">$485</strong>
+        </article>
+
+        <article data-categoria="entradas">
+          <p class="etiqueta">Entradas</p>
+          <h3>Ensalada caprese</h3>
+          <p class="ingredientes">Tomate, burrata, albahaca fresca y pesto de la casa.</p>
+          <strong class="precio">$295</strong>
+        </article>
+
+        <article data-categoria="entradas">
+          <p class="etiqueta">Entradas</p>
+          <h3>Ensalada larb</h3>
+          <p class="ingredientes">Cerdo, limón, arroz crujiente, chalota, menta y cebolleta.</p>
+          <strong class="precio">$205</strong>
+        </article>
+
+        <article data-categoria="mar">
+          <p class="etiqueta">Del mar</p>
+          <h3>Sashimi de atún</h3>
+          <p class="ingredientes">Atún de corte grueso y alga wakame.</p>
+          <strong class="precio">$425</strong>
+        </article>
+
+        <article data-categoria="mar">
+          <p class="etiqueta">Del mar</p>
+          <h3>Salmón Gran Central</h3>
+          <p class="ingredientes">Salmón, risotto con fondo de jamón ibérico y espárragos.</p>
+          <strong class="precio">$395</strong>
+        </article>
+
+        <article data-categoria="mar">
+          <p class="etiqueta">Del mar · 300 g</p>
+          <h3>Pulpo a la leña</h3>
+          <p class="ingredientes">Pulpo con vinagreta de chiles secos.</p>
+          <strong class="precio">$495</strong>
+        </article>
+
+        <article data-categoria="mar">
+          <p class="etiqueta">Del mar · 3 piezas</p>
+          <h3>Tacos de camarón al ajillo</h3>
+          <p class="ingredientes">Camarón al ajillo con queso y tocino.</p>
+          <strong class="precio">$325</strong>
+        </article>
+
+        <article data-categoria="cortes">
+          <p class="etiqueta">Cortes · 400 g</p>
+          <h3>Rib Eye Prime</h3>
+          <p class="ingredientes">Corte de res calidad Prime.</p>
+          <strong class="precio">$990</strong>
+        </article>
+
+        <article data-categoria="cortes">
+          <p class="etiqueta">Cortes · 250 g</p>
+          <h3>Filete Gran Central</h3>
+          <p class="ingredientes">Filete al ajillo con portobello y provoleta asada.</p>
+          <strong class="precio">$720</strong>
+        </article>
+
+        <article data-categoria="cortes">
+          <p class="etiqueta">Cortes · Por gramo</p>
+          <h3>New York Wagyu A5</h3>
+          <p class="ingredientes">Corte de res Wagyu de grado A5.</p>
+          <strong class="precio">$9.75 por gramo</strong>
+        </article>
+
+        <article data-categoria="postres">
+          <p class="etiqueta">Postres</p>
+          <h3>Pan de elote</h3>
+          <p class="ingredientes">Pan de elote con rompope y cajeta.</p>
+          <strong class="precio">$175</strong>
+        </article>
+
+        <article data-categoria="postres">
+          <p class="etiqueta">Postres</p>
+          <h3>Churros Gran Central</h3>
+          <p class="ingredientes">Canasta de churro con helado de cajeta.</p>
+          <strong class="precio">$155</strong>
+        </article>
+      </div>
+
+      <div class="otras-cartas">
+        <a href="https://grancentral.mx/cocteleria/">Coctelería ↗</a>
+        <a href="https://grancentral.mx/vinos/">Vinos ↗</a>
+        <a href="https://omakase.grancentral.mx/">Omakase y Sushi Bar ↗</a>
+      </div>
+    </section>
+
+    <section class="oscuro seccion" id="fotos">
+      <div class="contenedor">
+        <p class="etiqueta">El comedor y la cocina</p>
+        <h2>Gran Central en fotos</h2>
+
+        <div class="galeria">
+          <figure>
+            <img src="https://resizer.otstatic.com/v2/photos/xlarge/2/67003009.webp"
+                 alt="Mesas montadas bajo las vigas de madera del comedor de Gran Central"
+                 loading="lazy">
+            <figcaption>El comedor · <a href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">OpenTable</a></figcaption>
+          </figure>
+
+          <figure>
+            <img src="https://img02.restaurantguru.com/c2d8-Gran-Central-meals-2.jpg"
+                 alt="Selección de cortes a la parrilla"
+                 loading="lazy">
+            <figcaption>Cortes a la parrilla · <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a></figcaption>
+          </figure>
+
+          <figure>
+            <img src="https://img3.restaurantguru.com/cf8d-Restaurant-Gran-Central-bibimbap.jpg"
+                 alt="Mesa con tuétanos, tortillas y un platillo gratinado"
+                 loading="lazy">
+            <figcaption>Entradas para compartir · <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contenedor seccion visita" id="ubicacion">
+      <div>
+        <p class="etiqueta">Ubicación confirmada</p>
+        <h2>San Luis Potosí</h2>
+        <p class="nota">La página oficial lista esta dirección. El Omakase y Sushi Bar está dentro de Gran Central, en el mismo domicilio.</p>
+      </div>
+      <div class="direccion">
+        <address>
+          Av. Sierra Leona 710<br>
+          Garita de Jalisco, C.P. 78294<br>
+          San Luis Potosí, S.L.P., México
+        </address>
+        <p><a href="tel:+524448130302">+52 444 813 0302</a></p>
+        <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Gran+Central+Sierra+Leona+710+San+Luis+Potosi">Cómo llegar ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oscuro">
+    <div class="contenedor">
+      <p>Guía gastronómica independiente · Proyecto académico</p>
+      <details>
+        <summary>Fuentes y proyecto</summary>
+        <p>
+          <a href="https://grancentral.mx/">Sitio oficial</a> ·
+          <a href="https://grancentral.mx/menu-espanol/">Carta y precios</a> ·
+          <a href="https://www.opentable.com.mx/r/gran-central-san-luis-potosi">OpenTable</a> ·
+          <a href="https://es.restaurantguru.com/Gran-Central-San-Luis-Potosi">Restaurant Guru</a>
+        </p>
+        <p>Proyecto basado en las sesiones 1 a 16 de TEC24303. Aplica HTML semántico, navegación por secciones, diseño adaptable con CSS y filtros en JavaScript.</p>
+      </details>
+    </div>
+  </footer>
+
+  <script>
+    const botones = document.querySelectorAll("[data-filtro]");
+    const platillos = document.querySelectorAll("[data-categoria]");
+    const resultado = document.querySelector("#resultado");
+
+    function mostrarCategoria(botonActivo) {
+      const categoria = botonActivo.dataset.filtro;
+      let visibles = 0;
+
+      for (const boton of botones) {
+        boton.setAttribute("aria-pressed", String(boton === botonActivo));
+      }
+
+      for (const platillo of platillos) {
+        const mostrar = categoria === "todos" || platillo.dataset.categoria === categoria;
+        platillo.hidden = !mostrar;
+
+        if (mostrar) {
+          visibles += 1;
+        }
+      }
+
+      resultado.textContent = visibles === 1 ? "1 platillo" : visibles + " platillos";
+    }
+
+    for (const boton of botones) {
+      boton.addEventListener("click", () => mostrarCategoria(boton));
+    }
+  </script>
+</body>
+</html>
